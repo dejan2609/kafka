@@ -133,8 +133,14 @@ org.apache.kafka.server.common.MetadataVersionTest:
 - assertLatestIsNotProduction
 - assertLatestProductionIsLessThanLatest
 - assertLatestProductionIsProduction
+- testAllocateProducerIdsRequestHeaderVersion
+- testAlterPartitionRequestHeaderVersion
+- testAssignReplicasToDirsRequestHeaderVersion
+- testControllerRegistrationRequestHeaderVersion
 - testDirectoryAssignmentSupported
+- testEnvelopeRequestHeaderVersion
 - testFeatureLevels
+- testFetchRequestVersion
 - testFromShortVersionString
 - testFromVersionString
 - testFromVersionStringUnstableDisabled
@@ -146,10 +152,24 @@ org.apache.kafka.server.common.MetadataVersionTest:
 - testPartitionChangeRecordVersion
 - testPartitionRecordVersion
 - testPrevious
+- testProduceRequestHeaderVersion
 - testProductionMetadataDontUseUnstableApiVersion
 - testRegisterBrokerRecordVersion
 - testShortVersion
 - testVersion
+org.apache.kafka.server.common.MinInSyncReplicasTest:
+- testEffectiveMinIsr
+org.apache.kafka.server.common.MirrorVersionTest:
+- testDisabledByDefaultInProduction
+- testFeatureLevels
+- testFeatureNameAndLevel
+- testIsEnabled
+- testMetadataVersionDependency
+- testMetadataVersionMapping
+- testMissingMetadataVersionDependency
+- testUnknownFeatureLevel
+- testUnstableMetadataVersionMapping
+- testUnstableVersionRequiresOptIn
 org.apache.kafka.server.common.ProducerIdsBlockTest:
 - testClaimNextId
 - testDynamicBlock
@@ -267,6 +287,7 @@ org.apache.kafka.server.metrics.KafkaMetricsGroupTest:
 - testTaggedMetricName
 - testTaggedMetricNameWithEmptyValue
 - testUntaggedMetricName
+- testWindowsStyleTagNames
 org.apache.kafka.server.metrics.KafkaYammerMetricsTest:
 - testTaggedMetricName
 - testTaggedMetricNameWithEmptyValue
@@ -274,12 +295,44 @@ org.apache.kafka.server.metrics.KafkaYammerMetricsTest:
 org.apache.kafka.server.metrics.TimeRatioTest:
 - testRatio
 - testRatioMisalignedWindow
+org.apache.kafka.server.mirror.MirrorPartitionMetadataTest:
+- testBuilder
+- testCopyBuilderChangesOnlyTheSetFields
+- testEmpty
+- testEquality
+- testNonRetryableError
+- testNullFieldsAreRejected
+- testPartialBuilderKeepsDefaults
 org.apache.kafka.server.mirror.MirrorPartitionStateTest:
 - testAllStatesAreCoveredByTable
 - testFromValue
 - testFromValueInvalid
+- testNameOf
+- testNameOfUnrecognizedValue
 - testRoundTrip
 - testValue
+org.apache.kafka.server.mirror.MirrorPartitionTest:
+- testAsCoordinatorKey
+- testConstruction
+- testCoordinatingPartitionDeterministic
+- testCoordinatingPartitionInRange
+- testCoordinatingPartitionStableMapping
+- testDifferentMirrorName
+- testDifferentPartition
+- testDifferentTopicId
+- testEqualInstances
+- testMirrorNameAccepted
+- testMirrorNameAtMaxLength
+- testMirrorNameRejected
+- testNegativePartition
+- testNullMirrorName
+- testNullTopicId
+- testParseInvalidMirrorName
+- testParseNegativePartition
+- testParseNullKey
+- testParseRejected
+- testParseRoundTrip
+- testToString
 org.apache.kafka.server.mutable.BoundedListTest:
 - testAddAll
 - testAddingToBoundedList
@@ -483,6 +536,19 @@ org.apache.kafka.server.util.JsonTest:
 - testJsonValueEquals
 - testJsonValueHashCode
 - testJsonValueToString
+org.apache.kafka.server.util.MirrorUtilsTest:
+- testCompilePatternListMatchesWildcard
+- testCompilePatternListSingleItem
+- testCompilePatternListWithBlankStrings
+- testCompilePatternListWithEmptyList
+- testCompilePatternListWithMultiplePatterns
+- testCompilePatternListWithRegexPatterns
+- testCompilePatternListWithWhitespace
+- testCompilePatternWithBlankString
+- testCompilePatternWithEmptyString
+- testCompilePatternWithNull
+- testCompilePatternWithValidPattern
+- testCompilePatternWithWhitespace
 org.apache.kafka.server.util.ShutdownableThreadTest:
 - testIsThreadStarted
 - testShutdownWhenCalledAfterThreadStart
@@ -534,8 +600,12 @@ org.apache.kafka.timeline.SnapshottableHashTableTest:
 - testDeleteOnEmptyDeltaTable
 - testEmptyTable
 - testIterateOverSnapshot
+- testIterateOverSnapshotAfterDeletingNextSnapshot
+- testIterateOverSnapshotAfterRevert
+- testIterateOverSnapshotAfterRevertAndRemove
 - testIterateOverSnapshotWhileDeletingAndReplacing
 - testIterateOverSnapshotWhileExpandingTable
+- testIterateOverSnapshotsAfterRandomOperations
 - testIteratorAtOlderEpoch
 - testReset
 - testRevert

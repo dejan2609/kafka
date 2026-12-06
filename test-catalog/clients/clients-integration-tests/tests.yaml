@@ -26,6 +26,7 @@ org.apache.kafka.clients.MetricsDuringTopicCreationDeletionTest:
 org.apache.kafka.clients.admin.AddPartitionsTest:
 - testCreatePartitions
 - testCreatePartitionsAcrossMetadataVersions
+- testIncreasePartitionsUsesReplicationFactorOfPartitionZero
 - testIncrementPartitions
 - testManualAssignmentOfReplicas
 - testMissingPartitionsInCreatePartitions
@@ -89,12 +90,17 @@ org.apache.kafka.clients.admin.AutoTopicCreationTest:
 org.apache.kafka.clients.admin.ClientTelemetryTest:
 - testClientInstanceId
 - testMetrics
+- testTelemetryApisAreInaccessibleWithoutExporter
 org.apache.kafka.clients.admin.ConcurrentListOffsetsRequestTest:
 - correctlyHandleConcurrentModificationOfPartitionLeaderCache
 org.apache.kafka.clients.admin.CreateTopicsTest:
 - testCreateManyTopics
 - testCreateTopicsRespectsConfiguredMaxRecordsPerBatch
 - testOverlyLargeCreateTopics
+org.apache.kafka.clients.admin.DeleteRecordsTest:
+- testDeleteRecordsToHighWatermark
+- testDeleteRecordsWithOffsetLargerThanHighWatermark
+- testDeleteRecordsWithOffsetSmallerThanMinusOne
 org.apache.kafka.clients.admin.DeleteTopicTest:
 - testAddPartitionDuringDeleteTopic
 - testCreateAndDeleteTopic
@@ -126,6 +132,7 @@ org.apache.kafka.clients.admin.DescribeProducersWithBrokerIdTest:
 - testDescribeProducersFromFollower
 - testDescribeProducersWithInvalidBrokerId
 org.apache.kafka.clients.admin.DynamicBrokerConfigTest:
+- testChannelBuildersRemovedOnNetworkThreadShrink
 - testIncreaseNumIoThreads
 org.apache.kafka.clients.admin.DynamicGroupConfigIntegrationTest:
 - testDescribeGroupConfigSynonymsWithBrokerSynonym
@@ -158,6 +165,7 @@ org.apache.kafka.clients.consumer.ConsumerBounceTest:
 - testClassicConsumerConsumptionWithBrokerFailures
 - testClassicConsumerReceivesFatalExceptionWhenGroupPassesMaxSize
 - testClassicConsumerSeekAndCommitWithBrokerFailures
+- testClassicRebalanceCompletesWhenOverCapacityMemberIsRejected
 - testClassicSubscribeWhenTopicUnavailable
 org.apache.kafka.clients.consumer.ConsumerIntegrationTest:
 - testAsyncConsumerWithConsumerProtocolDisabled
@@ -215,6 +223,7 @@ org.apache.kafka.clients.consumer.PlaintextConsumerCallbackTest:
 - testAsyncConsumerAwarePauseStatePersistsAfterAssigned
 - testAsyncConsumerAwarePositionOnPartitionsAssigned
 - testAsyncConsumerAwareSeekAndCommitOnPartitionsAssigned
+- testAsyncConsumerCloseAfterUnsubscribeDoesNotInvokeCallbacks
 - testAsyncConsumerGetPositionOfNewlyAssignedPartitionOnPartitionsAssignedCallback
 - testAsyncConsumerRebalanceListenerAssignOnPartitionsAssigned
 - testAsyncConsumerRebalanceListenerAssignOnPartitionsRevoked
@@ -222,6 +231,8 @@ org.apache.kafka.clients.consumer.PlaintextConsumerCallbackTest:
 - testAsyncConsumerRebalanceListenerAssignmentOnPartitionsRevoked
 - testAsyncConsumerRebalanceListenerBeginningOffsetsOnPartitionsAssigned
 - testAsyncConsumerRebalanceListenerBeginningOffsetsOnPartitionsRevoked
+- testAsyncConsumerRebalanceListenerOnlyInvokedWithGroupManagement
+- testAsyncConsumerRebalanceListenerRemovedByNull
 - testAsyncConsumerRebalanceListenerRetainedAfterUnsubscribe
 - testAsyncConsumerSeekPositionAndPauseNewlyAssignedPartitionOnPartitionsAssignedCallback
 - testAsyncRebalanceConsumerExpiredAfterAssignedCallback
@@ -232,6 +243,7 @@ org.apache.kafka.clients.consumer.PlaintextConsumerCallbackTest:
 - testClassicConsumerAwarePauseStatePersistsAfterAssigned
 - testClassicConsumerAwarePositionOnPartitionsAssigned
 - testClassicConsumerAwareSeekAndCommitOnPartitionsAssigned
+- testClassicConsumerCloseAfterUnsubscribeDoesNotInvokeCallbacks
 - testClassicConsumerGetPositionOfNewlyAssignedPartitionOnPartitionsAssignedCallback
 - testClassicConsumerRebalanceListenerAssignOnPartitionsAssigned
 - testClassicConsumerRebalanceListenerAssignOnPartitionsRevoked
@@ -239,6 +251,8 @@ org.apache.kafka.clients.consumer.PlaintextConsumerCallbackTest:
 - testClassicConsumerRebalanceListenerAssignmentOnPartitionsRevoked
 - testClassicConsumerRebalanceListenerBeginningOffsetsOnPartitionsAssigned
 - testClassicConsumerRebalanceListenerBeginningOffsetsOnPartitionsRevoked
+- testClassicConsumerRebalanceListenerOnlyInvokedWithGroupManagement
+- testClassicConsumerRebalanceListenerRemovedByNull
 - testClassicConsumerRebalanceListenerRetainedAfterUnsubscribe
 - testClassicConsumerSeekPositionAndPauseNewlyAssignedPartitionOnPartitionsAssignedCallback
 - testClassicRebalanceConsumerExpiredAfterAssignedCallback
@@ -554,6 +568,7 @@ org.apache.kafka.clients.consumer.ShareConsumerTest:
 - testShareConsumerAfterCoordinatorMovement
 - testShareGroupMaxSizeConfigExceeded
 - testShareGroupShareSessionCacheIsFull
+- testShareSessionEvictedAndAcquiredRecordsReleasedOnClientDisconnect
 - testSubscribeAndPollNoRecords
 - testSubscribeOnInvalidTopicThrowsInvalidTopicException
 - testSubscribePollSubscribe

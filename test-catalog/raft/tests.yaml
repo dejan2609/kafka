@@ -100,6 +100,8 @@ org.apache.kafka.raft.FollowerStateTest:
 - testPreVoteIfHasNotFetchedFromLeaderYet
 org.apache.kafka.raft.KafkaNetworkChannelTest:
 - testFetchRequestDowngrade
+- testInboundResponseRequiresSource
+- testOutboundRequestRequiresDestination
 - testSendAndDisconnect
 - testSendAndFailAuthentication
 - testSendAndReceiveOutboundRequest
@@ -364,6 +366,7 @@ org.apache.kafka.raft.KafkaRaftClientTest:
 - testListenerCommitCallbackAfterLeaderWrite
 - testMetrics
 - testNodeDirectoryId
+- testObserverDoesNotBusyPollAfterFetchTimeout
 - testObserverFetchWithNoLocalId
 - testObserverFollowerSendFetchToBestNode
 - testObserverGracefulShutdown
@@ -385,6 +388,7 @@ org.apache.kafka.raft.KafkaRaftClientTest:
 - testStaticVotersIgnoredWithBootstrapSnapshot
 - testUnattachedAsObserverDoesNotBecomeProspectiveAfterElectionTimeout
 - testUnattachedAsVoterCanBecomeFollowerAfterFindingLeader
+- testUnattachedObserverDoesNotBusyPollAfterElectionTimeout
 - testVoteRequestClusterIdValidation
 - testVoteRequestTimeout
 - testVoteResponseIgnoredAfterBecomingFollower
