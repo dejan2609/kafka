@@ -35,6 +35,9 @@ org.apache.kafka.network.SocketServerConfigsTest:
 org.apache.kafka.network.metrics.RequestMetricsTest:
 - testDeprecatedRequestRateMetersAreLimited
 - testDeprecatedRequestRateTagsAreTruncated
+org.apache.kafka.security.authorizer.AclEntryTest:
+- testClusterMirror
+- testEveryConcreteResourceTypeHasSupportedOperations
 org.apache.kafka.security.authorizer.AuthorizerTest:
 - testAccessAllowedIfAllowAclExistsOnPrefixedResource
 - testAccessAllowedIfAllowAclExistsOnWildcardResource
@@ -254,6 +257,9 @@ org.apache.kafka.server.DefaultAutoTopicCreationManagerTest:
 - testGetTopicCreationErrorsWithMultipleTopics
 - testInflightTopicsAreNotRetriedConcurrently
 - testTopicCreationErrorCaching
+- testTopicCreationErrorCachingOnNullResponse
+- testTopicCreationErrorCachingOnRequestFailure
+- testTopicCreationErrorCachingUsesDefaultErrorMessageWhenMissing
 - testTopicCreationWithMetadataContext
 - testTopicsInBackoffAreNotRetried
 - testTopicsOutOfBackoffCanBeRetried
@@ -270,25 +276,19 @@ org.apache.kafka.server.EnvelopeUtilsTest:
 - testNonForwardableApiIsRejected
 - testPrincipalDeserializationFailureIsRejected
 org.apache.kafka.server.ExpiringErrorCacheTest:
-- testBothPutMethodsWriteToSameCache
 - testCapacityEnforcement
-- testCapacityWithDifferentTTLs
 - testConcurrentPutAndGet
 - testConcurrentPutOperations
 - testConcurrentUpdates
 - testEmptyCache
 - testEvictionOrder
 - testExpiredEntriesCleanedOnPut
-- testExpiredEntryNotReturned
-- testGetMultipleTopics
-- testGetNonExistentTopic
 - testMixedExpiredAndValidEntries
 - testPutAndGet
-- testPutCreatableTopicResultsUsesDefaultErrorMessageWhenMissing
+- testPutBatch
 - testSingleEntryCache
 - testStaleEntriesInQueueHandledCorrectly
 - testUpdateDoesNotLeaveStaleEntries
-- testUpdateExistingEntry
 - testZeroTTL
 org.apache.kafka.server.FetchSessionTest:
 - testCachedLeaderEpoch
@@ -370,6 +370,14 @@ org.apache.kafka.server.KRaftTopicCreatorTest:
 - testTimeoutException
 - testUnexpectedResponseType
 - testVersionMismatchException
+org.apache.kafka.server.KafkaRaftManagerTest:
+- testConstructorReleasesLockOnFailure
+- testConstructorReleasesResourcesWhenRaftClientCreationFails
+- testFailedConstructionKeepsExistingLock
+- testLogDirLockWhenBrokerOnlyWithSeparateMetadataDir
+- testLogDirLockWhenControllerOnly
+- testNodeIdPresent
+- testRaftManagerRegistersSslChannelBuilderForReconfiguration
 org.apache.kafka.server.LogManagerIntegrationTest:
 - testIOExceptionOnLogSegmentCloseResultsInRecovery
 - testRestartBrokerNoErrorIfMissingPartitionMetadata
@@ -465,6 +473,17 @@ org.apache.kafka.server.config.DynamicConfigTest:
 - testGroupIsRemovedWhenDynamicConfigsAreRemoved
 org.apache.kafka.server.config.MinInSyncReplicasConfigTest:
 - testDefaultKafkaConfig
+org.apache.kafka.server.controller.ControllerRegistrationManagerTest:
+- testCreateAndClose
+- testCreateStartAndClose
+- testNoRegistrationWithUnsupportedMetadataVersion
+- testReRegistrationAfterDifferentIncarnationId
+- testReRegistrationAfterUnregister
+- testRegistration
+- testRequestVersionFollowsRequestHeaderVersion
+- testRetransmitRegistration
+- testRetransmitRegistrationAfterTimeout
+- testWrongIncarnationId
 org.apache.kafka.server.logger.LoggingControllerTest:
 - testLoggerLevelIsResolved
 org.apache.kafka.server.logger.RuntimeLoggerManagerTest:

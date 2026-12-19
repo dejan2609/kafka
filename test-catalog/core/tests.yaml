@@ -1030,11 +1030,6 @@ kafka.network.SocketServerTest:
 - testUnmuteChannelWithBufferedReceives
 - testZeroMaxConnectionsPerIp
 - tooBigRequestIsRejected
-kafka.raft.RaftManagerTest:
-- testLogDirLockWhenBrokerOnlyWithSeparateMetadataDir
-- testLogDirLockWhenControllerOnly
-- testNodeIdPresent
-- testRaftManagerRegistersSslChannelBuilderForReconfiguration
 kafka.server.AbstractFetcherManagerTest:
 - testAddAndRemovePartition
 - testDeadThreadCountMetric
@@ -1192,6 +1187,8 @@ kafka.server.ConsumerProtocolMigrationTest:
 - testDowngradeFromEmptyConsumerToClassicGroupWithDowngradePolicy
 - testDowngradeFromEmptyConsumerToClassicGroupWithUpgradePolicy
 - testDowngradeMigrationPolicy
+- testDowngradeWhenStaticMemberIsReplacedAndGroupSizeDoesNotExceedGroupMaxSize
+- testNoDowngradeWhenStaticMemberIsReplacedAndGroupSizeExceedsGroupMaxSize
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndDynamicMembers
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndStaticMembers
 - testOnlineMigrationWithEagerAssignmentStrategyAndDynamicMembers
@@ -1226,6 +1223,8 @@ kafka.server.ConsumerProtocolMigrationTest$WithAssignmentBatchingAndAssignorOffl
 - testDowngradeFromEmptyConsumerToClassicGroupWithDowngradePolicy
 - testDowngradeFromEmptyConsumerToClassicGroupWithUpgradePolicy
 - testDowngradeMigrationPolicy
+- testDowngradeWhenStaticMemberIsReplacedAndGroupSizeDoesNotExceedGroupMaxSize
+- testNoDowngradeWhenStaticMemberIsReplacedAndGroupSizeExceedsGroupMaxSize
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndDynamicMembers
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndStaticMembers
 - testOnlineMigrationWithEagerAssignmentStrategyAndDynamicMembers
@@ -1260,6 +1259,8 @@ kafka.server.ConsumerProtocolMigrationTest$WithAssignmentBatchingDisabledTest:
 - testDowngradeFromEmptyConsumerToClassicGroupWithDowngradePolicy
 - testDowngradeFromEmptyConsumerToClassicGroupWithUpgradePolicy
 - testDowngradeMigrationPolicy
+- testDowngradeWhenStaticMemberIsReplacedAndGroupSizeDoesNotExceedGroupMaxSize
+- testNoDowngradeWhenStaticMemberIsReplacedAndGroupSizeExceedsGroupMaxSize
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndDynamicMembers
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndStaticMembers
 - testOnlineMigrationWithEagerAssignmentStrategyAndDynamicMembers
@@ -1294,6 +1295,8 @@ kafka.server.ConsumerProtocolMigrationTest$WithAssignorOffloadDisabledTest:
 - testDowngradeFromEmptyConsumerToClassicGroupWithDowngradePolicy
 - testDowngradeFromEmptyConsumerToClassicGroupWithUpgradePolicy
 - testDowngradeMigrationPolicy
+- testDowngradeWhenStaticMemberIsReplacedAndGroupSizeDoesNotExceedGroupMaxSize
+- testNoDowngradeWhenStaticMemberIsReplacedAndGroupSizeExceedsGroupMaxSize
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndDynamicMembers
 - testOnlineMigrationWithCooperativeAssignmentStrategyAndStaticMembers
 - testOnlineMigrationWithEagerAssignmentStrategyAndDynamicMembers
@@ -1324,16 +1327,19 @@ kafka.server.ControllerApisTest:
 - testAssignReplicasToDirs
 - testClose
 - testCompletableFutureExceptions
+- testCreateAclsReturnsUnsupportedVersionForClusterMirrorBelowV4
 - testCreatePartitionsAuthorization
 - testCreatePartitionsMutationQuota
 - testCreatePartitionsRequest
 - testCreateTopics
 - testCreateTopicsMutationQuota
+- testDeleteAclsReturnsUnsupportedVersionForClusterMirrorBelowV4
 - testDeleteTopicsById
 - testDeleteTopicsByName
 - testDeleteTopicsDisabled
 - testDeleteTopicsMutationQuota
 - testDeleteTopicsReturnsNotController
+- testDescribeAclsReturnsUnsupportedVersionForClusterMirrorBelowV4
 - testElectLeadersAuthorization
 - testElectLeadersHandledByController
 - testFetchLocalTimeComputedCorrectly
@@ -1396,16 +1402,6 @@ kafka.server.ControllerMutationQuotaTest:
 - testUnboundedCreatePartitionsRequest
 - testUnboundedCreateTopicsRequest
 - testUnboundedDeleteTopicsRequest
-kafka.server.ControllerRegistrationManagerTest:
-- testCreateAndClose
-- testCreateStartAndClose
-- testReRegistrationAfterDifferentIncarnationId
-- testReRegistrationAfterUnregister
-- testRegistration
-- testRequestVersionFollowsRequestHeaderVersion
-- testRetransmitRegistration
-- testRetransmitRegistrationAfterTimeout
-- testWrongIncarnationId
 kafka.server.DelayedFetchTest:
 - testDelayedFetchWithMessageOnlyHighWatermark
 - testDivergingEpoch
@@ -1468,6 +1464,7 @@ kafka.server.DynamicBrokerConfigTest:
 - testEnableFollowerFetchLastTieredOffset
 - testImproperConfigsAreRemoved
 - testIsolatedControllerAuthorizerConfig
+- testKafkaConfigForwardsReconfigurablesToDynamicConfig
 - testMetricReportersAreConfiguredWithBothIdConfigs
 - testReconfigurableValidation
 - testRemoteLogDynamicThreadPoolWithInvalidValues
